@@ -42,16 +42,16 @@ async function loadModels() {
 
         // Sort: default model first, then alphabetically
         const models = data.models.sort((a, b) => {
-            if (a.identifier === data.default_model) return -1;
-            if (b.identifier === data.default_model) return 1;
-            return a.identifier.localeCompare(b.identifier);
+            if (a.id === data.default_model) return -1;
+            if (b.id === data.default_model) return 1;
+            return a.id.localeCompare(b.id);
         });
 
         models.forEach(m => {
             const option = document.createElement('option');
-            option.value = m.identifier;
-            option.textContent = m.identifier;
-            if (m.identifier === data.default_model) {
+            option.value = m.id;
+            option.textContent = m.id;
+            if (m.id === data.default_model) {
                 option.textContent += ' (default)';
             }
             modelSelect.appendChild(option);
@@ -59,11 +59,11 @@ async function loadModels() {
 
         // Restore previously selected model from localStorage, or use first (default)
         const saved = localStorage.getItem('selectedModel');
-        if (saved && models.some(m => m.identifier === saved)) {
+        if (saved && models.some(m => m.id === saved)) {
             modelSelect.value = saved;
             selectedModel = saved;
         } else {
-            selectedModel = models[0].identifier;
+            selectedModel = models[0].id;
             modelSelect.value = selectedModel;
         }
     } catch (e) {
