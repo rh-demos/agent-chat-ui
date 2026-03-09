@@ -5,6 +5,8 @@ require('dotenv').config({ path: '../.env' });
 const app = express();
 const CHAT_UI_PORT = process.env.CHAT_UI_PORT || 3001;
 const FASTAPI_URL = process.env.FASTAPI_URL || 'http://localhost:8000';
+const API_TIMEOUT = parseInt(process.env.API_TIMEOUT) || 20000;
+const STREAM_TIMEOUT = parseInt(process.env.STREAM_TIMEOUT) || 120000;
 
 // Middleware
 app.use(express.json());
@@ -13,7 +15,7 @@ app.use(express.static('public'));
 // API endpoint to list available models from FastAPI
 app.get('/api/models', async (req, res) => {
     try {
-        const response = await axios.get(`${FASTAPI_URL}/models`, { timeout: 10000 });
+        const response = await axios.get(`${FASTAPI_URL}/models`, { timeout: API_TIMEOUT });
         res.json(response.data);
     } catch (error) {
         console.error('Error fetching models:', error.message);
@@ -51,7 +53,7 @@ app.get('/api/question', async (req, res) => {
             url: `${FASTAPI_URL}/question`,
             params,
             responseType: 'stream',
-            timeout: 120000
+            timeout: STREAM_TIMEOUT
         });
 
         // Pipe the SSE stream from FastAPI directly to the client
